@@ -3,17 +3,24 @@
 This is a lightweight FastAPI boundary for the Cloudflare Worker. It is **not**
 a video-generation server.
 
-## Local setup
+## Local setup (from repository root)
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r integration_api/requirements.txt
 export ELPRO_SERVICE_TOKEN="replace-with-a-long-random-secret"
 uvicorn main:app --app-dir integration_api --host 127.0.0.1 --port 8000
 ```
 
 Open `/health` for service status and `/docs` for the API schema.
+
+## Tests
+
+```bash
+pip install -r integration_api/requirements-dev.txt
+PYTHONPATH=integration_api pytest integration_api/tests -q
+```
 
 ## Current behavior
 
